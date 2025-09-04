@@ -1,0 +1,10 @@
+name: site-check
+# ここに書くか、環境変数 BASE_URL を使います
+baseURL: "{{BASE_URL}}"
+
+steps:
+  # 1) 指定ページを開く（相対なら baseURL と結合、絶対URLも可）
+  - goto: "/"
+
+  # 2) ページが描画されていることの最低限チェック（bodyがアタッチ）
+  - expect: { by: "css", target: "body", state: "attached" }
